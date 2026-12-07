@@ -100,3 +100,44 @@ export type ApproachStep = {
   /** 実際の経験からの具体例 */
   example: string;
 };
+
+/** スクリーンショットなどの画像 */
+export type Screenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+} & Placeholderable;
+
+export type LabeledText = {
+  title: string;
+  description: string;
+};
+
+export type TechItem = {
+  layer: string;
+  items: string[];
+};
+
+/** 個人開発の詳細ページのデータ */
+export type ProjectDetail = {
+  title: string;
+  kind: ExperienceKind;
+  period?: string;
+  overview: string[];
+  background: string[];
+  goals: string[];
+  /** 実装済みの機能だけを書く */
+  features: { group: string; items: LabeledText[] }[];
+  screenshots: Screenshot[];
+  dataFlow: LabeledText[];
+  dataFlowNote: string;
+  techStack: TechItem[];
+  /** 担当範囲。AIとの分担も正直に書く */
+  process: LabeledText[];
+  roleNote: string;
+  highlights: LabeledText[];
+  /** 未実装の機能・今後の予定 */
+  roadmap: string[];
+};
