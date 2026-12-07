@@ -141,3 +141,19 @@ export type ProjectDetail = {
   /** 未実装の機能・今後の予定 */
   roadmap: string[];
 };
+
+/** 実務実績の1件。会社名・顧客名・システム名は書かない */
+export type BusinessProject = {
+  id: string;
+  title: string;
+  period: string;
+  /** 担当した工程(本人申告の表現のまま) */
+  phases: string[];
+  summary: string;
+  /** 取り組んだ内容 */
+  details: string[];
+  /** 成果・効果。数値は本人申告の実績 */
+  results: string[];
+  tech: string[];
+  icon: IconName;
+};
