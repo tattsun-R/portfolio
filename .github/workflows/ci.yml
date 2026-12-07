@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx tsc --noEmit
-      - name: 仮素材(placeholder: true)が残っていないか確認
+      - name: "仮素材(placeholder: true)が残っていないか確認"
         run: "! grep -rn 'placeholder: true' src/content"
       - run: npm run build
         env:
