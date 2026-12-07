@@ -16,7 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
+      # LayoutProps などのルート型は next typegen で生成してから型チェックする
+      - run: npm run typecheck
       - name: "仮素材(placeholder: true)が残っていないか確認"
         run: "! grep -rn 'placeholder: true' src/content"
       - run: npm run build
