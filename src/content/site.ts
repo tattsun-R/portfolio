@@ -11,6 +11,6 @@ export const site = {
     { label: "実績", href: "/#works" },
     { label: "スキル", href: "/#skills" },
     { label: "取り組み方", href: "/#approach" },
-    { label: "リンク", href: "/#links" },
+    { label: "GitHub", href: "/#links" },
   ],
 };
