@@ -1,5 +1,7 @@
 # T.H Portfolio
 
+公開URL: https://portfolio-two-wine-c12jnguq6d.vercel.app/
+
 転職活動用のポートフォリオサイトです。Next.js(App Router)+ TypeScript + Tailwind CSS + Lucide で作った静的サイトで、データベースや認証は使っていません。
 
 ## 開発
