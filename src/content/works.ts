@@ -31,6 +31,7 @@ export const works: WorkSummary[] = [
     summary:
       "既存のExcel様式を変えずに月次報告書を作成するシステム。AIは列の意味の推定と分析コメントの文章だけを担当し、集計・比較・Excelへの書き込みはプログラムが行います。",
     tags: ["Nuxt3", "Node.js", "TypeScript", "PostgreSQL", "Claude API", "Docker", "GitHub Actions"],
+    links: [{ label: "GitHub", href: "https://github.com/tattsun-R/ai-monthly-report-assistant" }],
     status: "デプロイ設定(Render・Vercel)まで作成済みです。",
   },
 ];
