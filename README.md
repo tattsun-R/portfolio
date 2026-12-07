@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# T.H Portfolio
 
-## Getting Started
+転職活動用のポートフォリオサイトです。Next.js(App Router)+ TypeScript + Tailwind CSS + Lucide で作った静的サイトで、データベースや認証は使っていません。
 
-First, run the development server:
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 掲載内容の更新方法
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+文章・実績・スキルはすべて `src/content/` にあります。画面のコードを触らずに更新できます。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 更新したい内容 | 編集するファイル |
+| --- | --- |
+| 名前・自己紹介・経歴・リンク | `src/content/profile.ts` |
+| 得意分野 | `src/content/strengths.ts` |
+| 実績カード・業務改善の成果 | `src/content/works.ts` |
+| 技術スキル | `src/content/skills.ts` |
+| 取り組み方 | `src/content/approach.ts` |
+| サイト名・ナビゲーション | `src/content/site.ts` |
+| 配色 | `src/app/globals.css` の `@theme` |
 
-## Learn More
+### 掲載ルール
 
-To learn more about Next.js, take a look at the following resources:
+- 実績・スキルには必ず `kind`(`work` 実務 / `personal` 個人開発 / `learning` 学習)を付ける。型で必須にしているので、付け忘れるとビルドが失敗する
+- 経験期間(`period`)は確認できたものだけ書く。推測で年数を入れない
+- 未実装の機能は `status` に「今後の予定」として書き、実装済みと書かない
+- 仮の文章・画像には `placeholder: true` を付ける。画面に「仮」と表示される。公開前に `grep -rn "placeholder: true" src/content` で残っていないか確認する
+- 会社名・顧客名・APIキーなどは書かない
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ディレクトリ構成
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/            ページ(URLと1対1)
+  components/
+    layout/       ヘッダー・フッター
+    sections/     トップページの各セクション
+    ui/           共通部品(セクション枠・区分ラベル・アイコン等)
+  content/        掲載データ
+  types/          掲載データの型
+public/images/    スクリーンショット・構成図
+```
