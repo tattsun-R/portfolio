@@ -46,3 +46,15 @@ src/
   types/          掲載データの型
 public/images/    スクリーンショット・構成図
 ```
+
+## 公開(Vercel)
+
+1. [Vercel](https://vercel.com/new) に GitHub アカウントでログインし、「Import Git Repository」で `tattsun-R/portfolio` を選ぶ
+2. Framework Preset が「Next.js」になっていることを確認し、設定は変えずに「Deploy」
+3. 以降は `main` に push するたびに自動で再公開される
+
+環境変数・データベースは使っていないため、追加の設定は不要です。
+
+## CI
+
+`main` への push とプルリクエストで、GitHub Actions が lint・型チェック・仮素材の残りチェック・ビルドを実行します(`.github/workflows/ci.yml`)。
