@@ -10,7 +10,7 @@ export function DetailHeader({ title, kind, period, lead }: Props) {
   return (
     <header className="border-b border-line bg-white">
       <div className="mx-auto max-w-5xl px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
-        <Link href="/#works" className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-accent">
+        <Link href="/#works" className="inline-flex items-center gap-1 py-2 text-sm text-ink-muted hover:text-accent">
           <ArrowLeft className="size-4" aria-hidden />
           実績一覧へ戻る
         </Link>

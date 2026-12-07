@@ -31,9 +31,9 @@ export function Works() {
                 </li>
               ))}
             </ul>
-            <div className="mt-auto flex flex-wrap gap-4 pt-6 text-sm font-medium">
+            <div className="mt-auto flex flex-wrap gap-4 pt-4 text-sm font-medium">
               {work.href && (
-                <Link href={work.href} className="inline-flex items-center gap-1 text-accent hover:underline">
+                <Link href={work.href} className="inline-flex items-center gap-1 py-2 text-accent hover:underline">
                   詳しく見る
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
@@ -44,7 +44,7 @@ export function Works() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-accent hover:underline"
+                  className="inline-flex items-center gap-1 py-2 text-accent hover:underline"
                 >
                   {link.label}
                   <ExternalLink className="size-4" aria-hidden />
@@ -56,8 +56,22 @@ export function Works() {
       </div>
 
       <h3 className="mt-16 text-lg font-bold text-ink">業務改善の成果(実務)</h3>
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[32rem] text-left text-sm">
+      {/* スマートフォンでは表が横にはみ出すため、カード表示にする */}
+      <ul className="mt-6 grid gap-3 sm:hidden">
+        {metrics.map((metric) => (
+          <li key={metric.label} className="rounded-lg border border-line p-4">
+            <p className="text-sm text-ink">
+              {metric.label}
+              <span className="ml-2 text-xs text-ink-muted">{metric.method}</span>
+            </p>
+            <p className="mt-2 text-sm text-ink-sub">
+              {metric.before} → <span className="text-lg font-bold text-accent">{metric.after}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 hidden sm:block">
+        <table className="w-full text-left text-sm">
           <thead className="border-b border-line text-ink-muted">
             <tr>
               <th className="py-3 pr-4 font-medium">対象の業務</th>

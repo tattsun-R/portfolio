@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { site } from "@/content/site";
 import { profile } from "@/content/profile";
 
-/** ヘッダー。スマートフォンでは <details> で開閉するメニューにする(JavaScript不要) */
+/** ヘッダー。スマートフォンでは MobileMenu で開閉するメニューにする */
 export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
@@ -17,7 +17,7 @@ export function Header() {
           <ul className="flex gap-6 text-sm text-ink-sub">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-accent">
+                <Link href={item.href} className="inline-block py-2 hover:text-accent">
                   {item.label}
                 </Link>
               </li>
@@ -25,23 +25,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <details className="group relative md:hidden">
-          <summary className="flex cursor-pointer list-none items-center rounded p-2 text-ink-sub [&::-webkit-details-marker]:hidden">
-            <Menu className="size-6" aria-hidden />
-            <span className="sr-only">メニュー</span>
-          </summary>
-          <nav aria-label="メインナビゲーション(モバイル)" className="absolute right-0 mt-2 w-48 rounded-md border border-line bg-white py-2 shadow-sm">
-            <ul className="text-sm text-ink-sub">
-              {site.nav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="block px-4 py-2 hover:bg-surface hover:text-accent">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </details>
+        <MobileMenu items={site.nav} />
       </div>
     </header>
   );

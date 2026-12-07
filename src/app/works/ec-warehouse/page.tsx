@@ -80,7 +80,7 @@ export default function EcWarehousePage() {
         id="screens"
         eyebrow="Screens"
         title="実際の画面"
-        description="開発環境で仮データを表示して撮影しました。ツアー名と管理番号は表示を置き換えています。"
+        description="開発環境で仮データを表示して撮影しました。ツアー名と管理番号は表示を置き換えています。画像を押すと原寸で開きます。"
         muted
       >
         <ScreenshotGallery screenshots={project.screenshots} />

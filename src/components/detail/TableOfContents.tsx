@@ -4,10 +4,10 @@ type Props = { items: { id: string; label: string }[] };
 export function TableOfContents({ items }: Props) {
   return (
     <nav aria-label="目次" className="border-b border-line bg-surface">
-      <ul className="mx-auto flex max-w-5xl gap-x-5 gap-y-2 overflow-x-auto px-5 py-4 text-sm whitespace-nowrap text-ink-sub sm:flex-wrap sm:px-8">
+      <ul className="mx-auto flex max-w-5xl flex-wrap gap-x-5 gap-y-0 px-5 py-2.5 text-sm text-ink-sub sm:px-8">
         {items.map((item) => (
           <li key={item.id}>
-            <a href={`#${item.id}`} className="hover:text-accent">
+            <a href={`#${item.id}`} className="inline-block py-1.5 hover:text-accent">
               {item.label}
             </a>
           </li>

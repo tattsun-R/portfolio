@@ -69,7 +69,9 @@ export function ArchitectureDiagram() {
           <text x="20" y="334" className={sub}>組み込みDB(PGlite)で起動できる</text>
         </svg>
       </div>
-      <figcaption className="mt-3 text-sm text-ink-sub">システム構成図</figcaption>
+      <figcaption className="mt-3 text-sm text-ink-sub">
+        システム構成図<span className="md:hidden">(横にスクロールできます)</span>
+      </figcaption>
     </figure>
   );
 }
