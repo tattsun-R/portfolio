@@ -17,3 +17,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    ignore:
+      # 通常のメジャー更新は除外し、移行内容を確認してから手動で上げる
+      # (update-types はバージョン更新にのみ効き、セキュリティ更新は妨げない)
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
