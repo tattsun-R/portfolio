@@ -21,7 +21,7 @@
 
 | ファイル | 内容 | 理由 |
 | --- | --- | --- |
-| `.github/dependabot.yml`(新規) | npm は毎週、GitHub Actions は毎月、更新を確認する。next / react 系は1つのPRにまとめ、メジャー更新は除外する | 依存の更新漏れを防ぐ。next と eslint-config-next・react と react-dom は版を揃える必要がある |
+| `.github/dependabot.yml`(新規) | npm は毎週、GitHub Actions は毎月、更新を確認する。next / react 系は1つのPRにまとめ、メジャー更新は npm・GitHub Actions とも除外する(Actions 側は PR #8 で追加) | 依存の更新漏れを防ぐ。next と eslint-config-next・react と react-dom は版を揃える必要がある |
 | `.github/workflows/ci.yml` | `npm audit --audit-level=high` を追加。毎週月曜 09:29(JST)の定期実行を追加。`permissions: contents: read` を追加 | High 以上の脆弱性を含む依存が入ったら CI を失敗させる。コードを変えていない時期でも新しい脆弱性に気づける。ワークフローの権限を最小にする |
 | `SECURITY_HANDOFF.md`(新規)、`AGENTS.md`、`CLAUDE.md`(新規)、`README.md` | この引き継ぎと開発ルール | 対応内容を今後の開発に引き継ぐ |
 
@@ -41,12 +41,23 @@ PR #1 の GitHub Actions で次を実行し、すべて成功しました。Verc
 | 項目 | 状態 | 設定場所 |
 | --- | --- | --- |
 | Dependabot version updates | `.github/dependabot.yml` で有効 | このリポジトリ |
-| Dependabot alerts | **リポジトリの設定で有効化が必要** | Settings → Code security |
-| Dependabot security updates | **リポジトリの設定で有効化が必要** | Settings → Code security |
+| Dependabot alerts | 有効(2026-12-12 に有効化) | Settings → Code security |
+| Dependabot security updates | 有効(2026-12-12 に有効化) | Settings → Code security |
 | Secret Scanning / プッシュ保護 | 有効 | Settings → Code security |
 | Code scanning(CodeQL) | 未設定。公開リポジトリなら無料で使える | Settings → Code security → CodeQL analysis |
 
-`dependabot.yml` の「メジャー更新を除外」は通常の版更新だけに効きます。Dependabot security updates を有効にすれば、脆弱性の修正に必要な更新は、メジャー更新でも PR が作られます。
+`dependabot.yml` の「メジャー更新を除外」は通常の版更新だけに効きます。Dependabot security updates を有効にしてあるため、脆弱性の修正に必要な更新は、メジャー更新でも PR が作られます。
+
+### 引き継ぎ時の未対応事項の処理結果(2026-12-12)
+
+| 対象 | 処理 |
+| --- | --- |
+| PR #8(GitHub Actions のメジャー更新を除外) | マージ |
+| PR #2・#3(actions/setup-node・actions/checkout のメジャー更新) | PR #8 の方針により閉じた。メジャー更新は別途計画的に行う |
+| PR #4〜#7(next 16.5.1・lucide-react 1.89.0・tailwindcss / @tailwindcss/turbopack 4.3.5) | CI と Vercel のプレビューを確認してマージ。tailwindcss と @tailwindcss/turbopack は同じ版に揃えて使う |
+| Dependabot alerts・security updates | オーナーが設定画面で有効化 |
+
+マージ後の main で lint・typecheck・build・`npm audit --audit-level=high`(0 件)がすべて通り、Vercel の本番デプロイも成功しています。
 
 ## 今後の依存パッケージ管理の方針
 
