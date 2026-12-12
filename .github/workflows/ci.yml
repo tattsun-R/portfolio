@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "29 0 * * 1" # 毎週月曜 09:29 JST（新たに公開された脆弱性を検知）
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -15,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # High 以上の既知脆弱性を含む依存が入ったら失敗させる
+      - run: npm audit --audit-level=high
       - run: npm run lint
       # LayoutProps などのルート型は next typegen で生成してから型チェックする
       - run: npm run typecheck
