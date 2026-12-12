@@ -60,4 +60,4 @@ public/images/    スクリーンショット・構成図
 
 ## CI
 
-`main` への push とプルリクエストで、GitHub Actions が lint・型チェック・仮素材の残りチェック・ビルドを実行します(`.github/workflows/ci.yml`)。
+`main` への push とプルリクエスト、および毎週月曜の定期実行で、GitHub Actions が依存パッケージの脆弱性検査(`npm audit`)・lint・型チェック・仮素材の残りチェック・ビルドを実行します(`.github/workflows/ci.yml`)。依存パッケージの更新は Dependabot が PR を作ります(`.github/dependabot.yml`)。セキュリティ対応の記録と依存管理の方針は [SECURITY_HANDOFF.md](./SECURITY_HANDOFF.md) を参照してください。
